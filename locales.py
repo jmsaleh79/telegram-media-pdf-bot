@@ -74,6 +74,7 @@ TEXTS = {
         "not_yours": "هذا الزر يخص مستخدماً آخر.",
         # --- errors -----------------------------------------------------------
         "size_error": "الملف أكبر من حد Telegram للبوت (50 MB) حتى بأقل جودة. جرّب فيديو أقصر أو حمّله كصوت MP3.",
+        "download_failed": "تعذّر التحميل حالياً. يرجى المحاولة لاحقاً.",
         "error_download": "تعذر تحميل هذا الرابط. قد يكون خاصاً أو غير مدعوم أو محمياً بقيود المنصة.",
         "bad_url": "الرابط غير مدعوم. أرسل رابطاً من المنصات المذكورة في القائمة.",
         "youtube_challenge": "رفض يوتيوب (YouTube) طلبات الخادم السحابي (تحقق تسجيل الدخول/مكافحة الروبوت). أعد المحاولة لاحقاً أو استخدم رابطاً عاماً. يمكن إضافة cookies.txt لحساب تملكه، لكن ذلك لا يضمن تجاوز حظر عنوان IP. لا ترسل كلمة المرور أو ملفات الكوكيز في المحادثة.",
@@ -146,6 +147,7 @@ TEXTS = {
         "expired": "Этот запрос устарел. Отправьте ссылку или выполните поиск заново.",
         "not_yours": "Эта кнопка принадлежит другому пользователю.",
         "size_error": "Файл превышает лимит Telegram для ботов (50 МБ) даже в минимальном качестве. Попробуйте более короткое видео или загрузите MP3.",
+        "download_failed": "Сейчас не удалось выполнить загрузку. Попробуйте позже.",
         "error_download": "Не удалось скачать ссылку. Возможно, она приватная, не поддерживается или ограничена платформой.",
         "bad_url": "Ссылка не поддерживается. Отправьте ссылку с одной из указанных платформ.",
         "youtube_challenge": "YouTube отклонил запросы с облачного IP (проверка входа/бота). Попробуйте позже или используйте общедоступную ссылку. cookies.txt от вашего аккаунта может помочь, но не гарантирует обход блокировки IP. Не отправляйте пароль или cookies в чат.",
@@ -216,6 +218,7 @@ TEXTS = {
         "expired": "This request has expired. Send the link again or search again.",
         "not_yours": "This button belongs to another user.",
         "size_error": "The file exceeds Telegram's 50 MB bot limit even at the lowest quality. Try a shorter video or download it as MP3.",
+        "download_failed": "Download failed for now. Please try again later.",
         "error_download": "Could not download this link. It may be private, unsupported, or restricted by the platform.",
         "bad_url": "Unsupported link. Send a link from one of the listed platforms.",
         "youtube_challenge": "YouTube rejected requests from this cloud IP (sign-in/bot challenge). Try again later or use a public link. A cookies.txt file from an account you own may help, but cannot guarantee the IP block is lifted. Never send your password or cookies in chat.",

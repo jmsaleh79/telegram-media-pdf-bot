@@ -372,24 +372,8 @@ def _int_or_none(value: object) -> int | None:
     return number if number > 0 else None
 
 
-def localized_media_error(language: str, error: BaseException) -> str:
-    keys = {
-        "youtube_challenge": "youtube_challenge",
-        "rate_limited": "rate_limited",
-        "access_denied": "access_denied",
-        "configuration_error": "cookie_config_error",
-        "restricted": "restricted_media",
-        "unavailable": "video_unavailable",
-        "live": "live_unsupported",
-        "format_unavailable": "format_unavailable",
-        "too_large": "size_error",
-        "not_found": "song_not_found",
-        "unsupported": "unsupported_link",
-        "network": "network_error",
-        "download_error": "error_download",
-    }
-    category = classify_media_error(error)
-    return get_text(language, keys.get(category, "error_download"))
+def localized_media_error(language: str) -> str:
+    return get_text(language, "download_failed")
 
 
 # --------------------------------------------------------------------------- #
@@ -690,7 +674,7 @@ async def show_youtube_search(message, context, user, query_text: str, language:
         results = await _run_search(search_youtube, query_text, YOUTUBE_RESULT_LIMIT)
     except Exception as exc:
         LOGGER.warning("YouTube search failed (%s)", classify_media_error(exc), exc_info=True)
-        await safe_edit(status, localized_media_error(language, exc), home_only_keyboard(language))
+        await safe_edit(status, localized_media_error(language), home_only_keyboard(language))
         return
     if not results:
         await safe_edit(status, get_text(language, "song_not_found"), home_only_keyboard(language))
@@ -711,7 +695,7 @@ async def show_song_search(message, context, user, query_text: str, language: st
         results = await _run_search(search_songs, query_text, SONG_RESULT_LIMIT)
     except Exception as exc:
         LOGGER.warning("Song search failed (%s)", classify_media_error(exc), exc_info=True)
-        await safe_edit(status, localized_media_error(language, exc), home_only_keyboard(language))
+        await safe_edit(status, localized_media_error(language), home_only_keyboard(language))
         return
     if not results:
         await safe_edit(status, get_text(language, "song_not_found"), home_only_keyboard(language))
@@ -888,10 +872,10 @@ async def perform_download(
                 await _send_result(context, chat_id, status, language, mode, media_path, info, thumbnail)
             except TelegramError:
                 LOGGER.warning("Upload to Telegram failed", exc_info=True)
-                await safe_edit(status, get_text(language, "upload_error"), home_only_keyboard(language))
+                await safe_edit(status, localized_media_error(language), home_only_keyboard(language))
     except Exception as exc:  # never let one failing link take the bot down
         LOGGER.warning("Media download failed (%s)", classify_media_error(exc), exc_info=True)
-        error_text = localized_media_error(language, exc)
+        error_text = localized_media_error(language)
         try:
             if status is not None:
                 await status.edit_text(
